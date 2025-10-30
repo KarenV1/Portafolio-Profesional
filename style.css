@@ -1,0 +1,232 @@
+:root {
+  --color-primario: #163497;
+  --color-secundario: #FFD60A;
+  --color-terciario: #0A0A0A;
+  --color-cuaternario: #F4F4F4;
+  --color-quintario: #4A4A4A;
+  --color-logo-primario: #FFD60A;
+}
+
+/* Fondo y tipografía */
+body {
+  background-color: var(--color-terciario);
+  color: var(--color-cuaternario);
+  font-family: 'Poppins', sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Navbar */
+.navbar {
+  transition: background-color 0.3s ease;
+}
+.bg-negro-blur {
+  background-color: rgba(0, 0, 0, 0.85) !important;
+  backdrop-filter: blur(8px);
+}
+.nav-link {
+  color: var(--color-cuaternario) !important;
+  font-weight: 500;
+  margin: 0 8px;
+  transition: color 0.3s ease;
+}
+.nav-link:hover {
+  color: var(--color-secundario) !important;
+}
+
+/* Hero */
+.hero {
+  background: radial-gradient(circle at center, #111 0%, #000 100%);
+  color: var(--color-cuaternario);
+  min-height: 100vh;
+}
+.hero h1 {
+  font-size: 3rem;
+}
+.hero h2 {
+  color: var(--color-secundario);
+  font-size: 1.5rem;
+}
+
+/* Sección “Sobre mí” */
+.about img {
+  border: 0px solid var(--color-logo-primario);
+}
+.border-logo {
+  border-color: var(--color-logo-primario) !important;
+}
+
+/* Carrusel */
+.carousel,
+.carousel-inner,
+.carousel-item {
+  height: 100vh;
+}
+.card-proyecto {
+  width: 80vw;
+  max-width: 850px;
+  aspect-ratio: 1 / 1;
+  border-radius: 30px;
+  overflow: hidden;
+  background-color: #111;
+  color: var(--color-cuaternario);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.card-proyecto:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 35px rgba(255, 214, 10, 0.25);
+}
+.card-proyecto img {
+  height: 60%;
+  object-fit: cover;
+}
+.card-title {
+  color: var(--color-logo-primario);
+}
+.card-body {
+  background-color: var(--color-terciario);
+}
+
+/* Botones */
+.btn-secundario {
+  background-color: var(--color-secundario);
+  color: var(--color-terciario);
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 1.6rem;
+  transition: all 0.3s ease;
+}
+.btn-secundario:hover {
+  background-color: #ffe44d;
+  transform: scale(1.05);
+}
+
+/* Contacto */
+.contact {
+  background-color: #111;
+}
+
+/* Footer */
+footer {
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  color: #F4F4F4;
+}
+
+.text-muted {
+  color: var(--color-cuaternario) !important; /* Blanco claro para fondo oscuro */
+}
+
+/* Cards*/
+
+.card__container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* Fuerza 4 columnas */
+  gap: 2rem; /* espacio entre tarjetas */
+  justify-items: center;
+  width: 100%; /* importante: ocupar todo el ancho del contenedor */
+  max-width: 1200px; /* opcional: limitar ancho máximo */
+  margin: 0 auto; /* centrar el grid */
+}
+
+
+
+.card__article {
+  position: relative;
+  margin-bottom: 3rem;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.card__article:hover {
+  transform: translateY(-10px) scale(1.03); /* levanta y agranda la tarjeta */
+}
+
+.card__img {
+  width: 328px;
+  border-radius: 1.5rem;
+  display: block;
+  filter: brightness(0.9); /* sutil efecto moderno */
+  transition: filter 0.3s ease;
+}
+
+.card__article:hover .card__img {
+  filter: brightness(1.1);
+}
+
+.about .row {
+  margin-bottom: 10rem; /* ajusta este valor a tu gusto */
+}
+
+.card__data {
+  width: 280px;
+  background-color: #1F1F1F; /* fondo oscuro más moderno */
+  color: var(--color-cuaternario);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); /* sombra más profunda */
+  border-radius: 2rem;
+  border: 2px solid var(--color-secundario); /* contorno amarillo */
+  padding: 2rem 2.5rem;
+  position: absolute;
+  bottom: -2rem;
+  left: 0;
+  right: 0;
+  margin: auto;
+  opacity: 0;
+  transform: translateY(0);
+  transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease;
+}
+
+.card__article:hover .card__data {
+  opacity: 1;
+  transform: translateY(-2rem);
+  box-shadow: 0 15px 40px rgba(255, 214, 10, 0.4);
+}
+
+.card__title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--color-secundario);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.card__data ul {
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+
+.card__data li {
+  margin-bottom: 0.6rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-cuaternario);
+}
+
+/* Responsivo */
+@media screen and (max-width: 1199px) {
+  .card__container {
+    grid-template-columns: repeat(2, 1fr); /* 2 tarjetas por fila */
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .card__container {
+    grid-template-columns: 1fr; /* 1 tarjeta por fila */
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Oswald", sans-serif;
+  font-weight: 600;
+}
+
+p {
+  font-family: "Raleway", sans-serif;
+  font-weight: 300;
+}
+
+a {
+  font-family: "Lexend", sans-serif;
+  font-weight: 500;
+}
